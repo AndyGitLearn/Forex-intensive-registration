@@ -36,7 +36,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen p-4">
-  <div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+  <div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
     <div>
       <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">In-Person Intensive</p>
       <h1 class="text-xl font-bold mt-1">Forex Trading Intensive Registration</h1>
@@ -45,42 +45,134 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </p>
     </div>
 
-    <div class="bg-slate-800/70 rounded-xl p-3 text-sm space-y-1 border border-slate-700/70">
-      <p><span class="text-slate-400">Basic / Intermediate:</span> <strong class="text-white">25,000 ETB</strong></p>
-      <p><span class="text-slate-400">Advanced:</span> <strong class="text-white">50,000 ETB</strong></p>
-      <p><span class="text-slate-400">TeleBirr Payment:</span> <strong class="text-emerald-300">+251953137052 (Ephrem Belay)</strong></p>
+    <!-- Stepper Header -->
+    <div class="grid grid-cols-3 gap-2 text-xs font-medium">
+      <div id="pill-1" class="rounded-xl px-3 py-2 bg-emerald-500/15 border border-emerald-500/50 text-emerald-300">
+        1. Details
+      </div>
+      <div id="pill-2" class="rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400">
+        2. Payment
+      </div>
+      <div id="pill-3" class="rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400">
+        3. Confirmed
+      </div>
     </div>
 
-    <form id="regForm" class="space-y-3">
+    <!-- STEP 1: DETAILS & TRACK -->
+    <section id="step-1" class="space-y-3.5">
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Full Name</label>
-        <input id="full_name" type="text" required class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm" />
+        <label class="block text-xs text-slate-300 mb-1">
+          Full Name <span class="text-rose-400">*</span>
+        </label>
+        <input id="full_name" type="text" placeholder="Your full name"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
       </div>
+
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Phone Number</label>
-        <input id="phone" type="tel" required placeholder="+2519..." class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm" />
+        <label class="block text-xs text-slate-300 mb-1">
+          Phone Number <span class="text-rose-400">*</span>
+        </label>
+        <input id="phone" type="tel" placeholder="+2519..."
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
       </div>
+
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Telegram Username (optional)</label>
-        <input id="telegram_username" type="text" placeholder="@username" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm" />
+        <label class="block text-xs text-slate-300 mb-1">
+          Telegram Username <span class="text-slate-500">(Optional)</span>
+        </label>
+        <input id="telegram_username" type="text" placeholder="@username"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
       </div>
+
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Course Track</label>
-        <select id="track" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm">
+        <label class="block text-xs text-slate-300 mb-1">
+          Course Track <span class="text-rose-400">*</span>
+        </label>
+        <select id="track"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400">
           <option value="Basic / Intermediate" data-amount="25000">Basic / Intermediate — 25,000 ETB</option>
           <option value="Advanced" data-amount="50000">Advanced — 50,000 ETB</option>
         </select>
       </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">TeleBirr Transaction ID (TRX)</label>
-        <input id="trx_id" type="text" required placeholder="e.g. TX12345678" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm" />
-      </div>
-      <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition">
-        Submit Registration
-      </button>
-    </form>
 
-    <div id="statusMsg" class="text-sm hidden rounded-xl p-3"></div>
+      <div id="step1Error" class="text-xs text-rose-300 bg-rose-950/70 border border-rose-800 rounded-lg px-3 py-2 hidden"></div>
+
+      <button type="button" id="toStep2Btn"
+        class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition">
+        Continue to Payment &rarr;
+      </button>
+    </section>
+
+    <!-- STEP 2: PAYMENT & TRX ID -->
+    <section id="step-2" class="space-y-3.5 hidden">
+      <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-2 text-sm">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-400">Selected Track:</span>
+          <strong id="summaryTrack" class="text-white"></strong>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-400">Amount Due:</span>
+          <strong id="summaryAmount" class="text-emerald-400 text-base"></strong>
+        </div>
+        <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-slate-400">TeleBirr Account (Ephrem Belay)</p>
+            <p id="telebirrPhone" class="font-mono text-emerald-300 font-semibold">+251953137052</p>
+          </div>
+          <button type="button" id="copyPhoneBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition">
+            Copy Number
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">
+          TeleBirr Transaction ID (TRX) <span class="text-rose-400">*</span>
+        </label>
+        <input id="trx_id" type="text" placeholder="e.g. TX12345678"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
+      </div>
+
+      <div id="step2Error" class="text-xs text-rose-300 bg-rose-950/70 border border-rose-800 rounded-lg px-3 py-2 hidden"></div>
+
+      <div class="flex gap-2.5">
+        <button type="button" id="backToStep1Btn"
+          class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2.5 rounded-xl text-sm transition border border-slate-700">
+          &larr; Back
+        </button>
+        <button type="button" id="submitRegBtn"
+          class="w-2/3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition">
+          Submit Registration
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: CONFIRMATION -->
+    <section id="step-3" class="space-y-4 hidden">
+      <div class="rounded-xl bg-emerald-950/60 border border-emerald-700/70 p-4 space-y-2">
+        <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Registration Submitted</p>
+        <h2 class="text-lg font-bold text-white">Reference: <span id="confRegId" class="font-mono text-emerald-300"></span></h2>
+        <p class="text-xs text-emerald-100/90">
+          Status: <strong>PENDING</strong> — Your TeleBirr transaction is queued for admin verification. Once approved, you will receive final confirmation via Telegram.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/70 border border-slate-700/70 rounded-xl p-3.5 text-sm space-y-1.5">
+        <p><span class="text-slate-400">Name:</span> <strong id="confName"></strong></p>
+        <p><span class="text-slate-400">Phone:</span> <strong id="confPhone"></strong></p>
+        <p><span class="text-slate-400">Track:</span> <strong id="confTrack"></strong></p>
+        <p><span class="text-slate-400">TRX ID:</span> <strong id="confTrx" class="font-mono"></strong></p>
+        <p class="pt-1 border-t border-slate-700/70 text-xs text-slate-300">
+          Session: Dec 5, 2026 at 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
+        </p>
+      </div>
+
+      <button type="button" id="newRegBtn"
+        class="w-full bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium py-2.5 rounded-xl text-sm transition border border-slate-700">
+        Register Another Participant
+      </button>
+    </section>
   </div>
 
   <script>
@@ -94,8 +186,75 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
     }
 
-    document.getElementById("regForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    function setStep(stepNum) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById("step-" + n).classList.toggle("hidden", n !== stepNum);
+        const pill = document.getElementById("pill-" + n);
+        if (n === stepNum) {
+          pill.className = "rounded-xl px-3 py-2 bg-emerald-500/15 border border-emerald-500/50 text-emerald-300";
+        } else if (n < stepNum) {
+          pill.className = "rounded-xl px-3 py-2 bg-slate-800 border border-emerald-700/50 text-emerald-200/80";
+        } else {
+          pill.className = "rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400";
+        }
+      });
+    }
+
+    function showError(elId, msg) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideError(elId) {
+      document.getElementById(elId).classList.add("hidden");
+    }
+
+    document.getElementById("toStep2Btn").addEventListener("click", () => {
+      hideError("step1Error");
+      const fullName = document.getElementById("full_name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      if (!fullName || !phone) {
+        showError("step1Error", "Please enter both your Full Name and Phone Number.");
+        return;
+      }
+      const selectEl = document.getElementById("track");
+      const selectedOpt = selectEl.options[selectEl.selectedIndex];
+      const amount = Number(selectedOpt.getAttribute("data-amount"));
+
+      document.getElementById("summaryTrack").textContent = selectEl.value;
+      document.getElementById("summaryAmount").textContent = amount.toLocaleString() + " ETB";
+      setStep(2);
+    });
+
+    document.getElementById("backToStep1Btn").addEventListener("click", () => {
+      hideError("step2Error");
+      setStep(1);
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText("+251953137052");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Number"), 1500);
+      } catch (_) {
+        btn.textContent = "+251953137052";
+      }
+    });
+
+    document.getElementById("submitRegBtn").addEventListener("click", async () => {
+      hideError("step2Error");
+      const trxId = document.getElementById("trx_id").value.trim();
+      if (!trxId) {
+        showError("step2Error", "Please enter your TeleBirr Transaction ID (TRX).");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitRegBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
       const selectEl = document.getElementById("track");
       const selectedOpt = selectEl.options[selectEl.selectedIndex];
       const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
@@ -107,13 +266,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         telegram_user_id: user && user.id ? String(user.id) : "",
         track: selectEl.value,
         amount_etb: Number(selectedOpt.getAttribute("data-amount")),
-        trx_id: document.getElementById("trx_id").value.trim(),
+        trx_id: trxId,
       };
-
-      const statusBox = document.getElementById("statusMsg");
-      statusBox.className = "text-sm rounded-xl p-3 bg-slate-800 text-slate-200";
-      statusBox.textContent = "Submitting registration...";
-      statusBox.classList.remove("hidden");
 
       try {
         const res = await fetch("__API_BASE__/register", {
@@ -123,12 +277,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Registration failed");
-        statusBox.className = "text-sm rounded-xl p-3 bg-emerald-950 border border-emerald-700 text-emerald-200";
-        statusBox.textContent = "Submitted! Reference: " + data.reg_id + ". Awaiting payment verification.";
+
+        document.getElementById("confRegId").textContent = data.reg_id;
+        document.getElementById("confName").textContent = payload.full_name;
+        document.getElementById("confPhone").textContent = payload.phone;
+        document.getElementById("confTrack").textContent = payload.track + " (" + payload.amount_etb.toLocaleString() + " ETB)";
+        document.getElementById("confTrx").textContent = payload.trx_id;
+        setStep(3);
       } catch (err) {
-        statusBox.className = "text-sm rounded-xl p-3 bg-rose-950 border border-rose-700 text-rose-200";
-        statusBox.textContent = "Error: " + err.message;
+        showError("step2Error", "Error: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Registration";
       }
+    });
+
+    document.getElementById("newRegBtn").addEventListener("click", () => {
+      document.getElementById("full_name").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("trx_id").value = "";
+      hideError("step1Error");
+      hideError("step2Error");
+      setStep(1);
     });
   </script>
 </body>
