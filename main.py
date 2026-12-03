@@ -54,7 +54,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         Forex Trading Intensive Registration
       </h1>
       <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 text-xs text-slate-300 space-y-1">
-        <p><span class="text-slate-400">Schedule:</span> <strong class="text-slate-100">Dec 5, 2026 &bull; 4:00 PM</strong></p>
+        <p><span class="text-slate-400">Schedule:</span> <strong class="text-slate-100">Dec 12, 2026 &bull; 4:00 PM</strong></p>
         <p><span class="text-slate-400">Venue:</span> <strong class="text-slate-100">Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010</strong></p>
       </div>
     </div>
@@ -190,7 +190,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <strong id="confTrx" class="font-mono text-white text-right"></strong>
         </div>
         <p class="pt-2.5 border-t border-slate-800/90 text-xs text-slate-300">
-          Dec 5, 2026 &bull; 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
+          Dec 12, 2026 &bull; 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
         </p>
       </div>
 
@@ -412,7 +412,7 @@ async def telegram_webhook(request: Request):
                     "chat_id": chat_id,
                     "text": (
                         "Welcome to the Forex Trading Intensive registration bot.\n"
-                        "Session: Dec 5, 2026 at 4:00 PM\n"
+                        "Session: Dec 12, 2026 at 4:00 PM\n"
                         "Venue: Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010\n"
                         "Tap below to open the registration form:"
                     ),
@@ -435,7 +435,7 @@ async def telegram_webhook(request: Request):
                 if student_id:
                     student_msg = (
                         f"Your registration ({reg_id}) is CONFIRMED!\n"
-                        f"Date & Time: Dec 5, 2026 at 4:00 PM\n"
+                        f"Date & Time: Dec 12, 2026 at 4:00 PM\n"
                         f"Location: Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010"
                         if action == "approve"
                         else f"Your registration ({reg_id}) could not be verified. Please contact support with your TeleBirr TRX ID."
