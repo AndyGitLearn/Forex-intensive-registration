@@ -34,115 +34,129 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <title>Forex Trading Intensive — Registration</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at top, rgba(16, 185, 129, 0.12), transparent 45%),
+        #060911;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen p-4">
-  <div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
-    <div>
-      <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">In-Person Intensive</p>
-      <h1 class="text-xl font-bold mt-1">Forex Trading Intensive Registration</h1>
-      <p class="text-sm text-slate-300 mt-1">
-        Dec 5, 2026 &bull; 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
-      </p>
+<body class="text-slate-100 min-h-screen px-3.5 py-5 flex items-start justify-center">
+  <div class="w-full max-w-md bg-slate-900/95 border border-slate-800/90 rounded-2xl p-5 shadow-2xl space-y-5">
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[11px] font-semibold tracking-wider uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        In-Person Intensive
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-white leading-snug">
+        Forex Trading Intensive Registration
+      </h1>
+      <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 text-xs text-slate-300 space-y-1">
+        <p><span class="text-slate-400">Schedule:</span> <strong class="text-slate-100">Dec 5, 2026 &bull; 4:00 PM</strong></p>
+        <p><span class="text-slate-400">Venue:</span> <strong class="text-slate-100">Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010</strong></p>
+      </div>
     </div>
 
-    <!-- Stepper Header -->
-    <div class="grid grid-cols-3 gap-2 text-xs font-medium">
-      <div id="pill-1" class="rounded-xl px-3 py-2 bg-emerald-500/15 border border-emerald-500/50 text-emerald-300">
+    <!-- Single-Line Stepper -->
+    <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+      <div id="pill-1" class="rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 transition">
         1. Details
       </div>
-      <div id="pill-2" class="rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400">
+      <div id="pill-2" class="rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-slate-800/60 border border-slate-800 text-slate-400 transition">
         2. Payment
       </div>
-      <div id="pill-3" class="rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400">
-        3. Confirmed
+      <div id="pill-3" class="rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-slate-800/60 border border-slate-800 text-slate-400 transition">
+        3. Done
       </div>
     </div>
 
     <!-- STEP 1: DETAILS & TRACK -->
     <section id="step-1" class="space-y-3.5">
       <div>
-        <label class="block text-xs text-slate-300 mb-1">
+        <label class="block text-xs font-medium text-slate-200 mb-1.5">
           Full Name <span class="text-rose-400">*</span>
         </label>
         <input id="full_name" type="text" placeholder="Your full name"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
+          class="w-full rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition" />
       </div>
 
       <div>
-        <label class="block text-xs text-slate-300 mb-1">
+        <label class="block text-xs font-medium text-slate-200 mb-1.5">
           Phone Number <span class="text-rose-400">*</span>
         </label>
         <input id="phone" type="tel" placeholder="+2519..."
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
+          class="w-full rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition" />
       </div>
 
       <div>
-        <label class="block text-xs text-slate-300 mb-1">
-          Telegram Username <span class="text-slate-500">(Optional)</span>
+        <label class="block text-xs font-medium text-slate-200 mb-1.5">
+          Telegram Username <span class="text-slate-400 font-normal">(Optional)</span>
         </label>
         <input id="telegram_username" type="text" placeholder="@username"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
+          class="w-full rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition" />
       </div>
 
       <div>
-        <label class="block text-xs text-slate-300 mb-1">
+        <label class="block text-xs font-medium text-slate-200 mb-1.5">
           Course Track <span class="text-rose-400">*</span>
         </label>
         <select id="track"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400">
+          class="w-full rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition">
           <option value="Basic / Intermediate" data-amount="25000">Basic / Intermediate — 25,000 ETB</option>
           <option value="Advanced" data-amount="50000">Advanced — 50,000 ETB</option>
         </select>
       </div>
 
-      <div id="step1Error" class="text-xs text-rose-300 bg-rose-950/70 border border-rose-800 rounded-lg px-3 py-2 hidden"></div>
+      <div id="step1Error" class="text-xs text-rose-200 bg-rose-950/70 border border-rose-800/80 rounded-xl px-3.5 py-2.5 hidden"></div>
 
       <button type="button" id="toStep2Btn"
-        class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition">
+        class="w-full mt-1 bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 font-semibold py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
         Continue to Payment &rarr;
       </button>
     </section>
 
     <!-- STEP 2: PAYMENT & TRX ID -->
-    <section id="step-2" class="space-y-3.5 hidden">
-      <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-2 text-sm">
-        <div class="flex justify-between items-center">
-          <span class="text-slate-400">Selected Track:</span>
-          <strong id="summaryTrack" class="text-white"></strong>
+    <section id="step-2" class="space-y-4 hidden">
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5 text-sm">
+        <div class="flex justify-between items-center gap-2">
+          <span class="text-slate-400">Selected Track</span>
+          <strong id="summaryTrack" class="text-white text-right"></strong>
         </div>
-        <div class="flex justify-between items-center">
-          <span class="text-slate-400">Amount Due:</span>
-          <strong id="summaryAmount" class="text-emerald-400 text-base"></strong>
+        <div class="flex justify-between items-center gap-2">
+          <span class="text-slate-400">Tuition Fee</span>
+          <strong id="summaryAmount" class="text-emerald-400 font-bold text-base"></strong>
         </div>
-        <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between gap-2">
+        <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-3">
           <div>
-            <p class="text-xs text-slate-400">TeleBirr Account (Ephrem Belay)</p>
-            <p id="telebirrPhone" class="font-mono text-emerald-300 font-semibold">+251953137052</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">TeleBirr &bull; Ephrem Belay</p>
+            <p id="telebirrPhone" class="font-mono text-emerald-300 font-semibold text-sm mt-0.5">+251953137052</p>
           </div>
           <button type="button" id="copyPhoneBtn"
-            class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition">
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition shrink-0 cursor-pointer">
             Copy Number
           </button>
         </div>
       </div>
 
       <div>
-        <label class="block text-xs text-slate-300 mb-1">
+        <label class="block text-xs font-medium text-slate-200 mb-1.5">
           TeleBirr Transaction ID (TRX) <span class="text-rose-400">*</span>
         </label>
         <input id="trx_id" type="text" placeholder="e.g. TX12345678"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-400" />
+          class="w-full rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition" />
       </div>
 
-      <div id="step2Error" class="text-xs text-rose-300 bg-rose-950/70 border border-rose-800 rounded-lg px-3 py-2 hidden"></div>
+      <div id="step2Error" class="text-xs text-rose-200 bg-rose-950/70 border border-rose-800/80 rounded-xl px-3.5 py-2.5 hidden"></div>
 
-      <div class="flex gap-2.5">
+      <div class="flex gap-2.5 pt-1">
         <button type="button" id="backToStep1Btn"
-          class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2.5 rounded-xl text-sm transition border border-slate-700">
+          class="w-1/3 bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-medium py-3 rounded-xl text-sm transition border border-slate-700 cursor-pointer">
           &larr; Back
         </button>
         <button type="button" id="submitRegBtn"
-          class="w-2/3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition">
+          class="w-2/3 bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 font-semibold py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
           Submit Registration
         </button>
       </div>
@@ -150,26 +164,38 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <!-- STEP 3: CONFIRMATION -->
     <section id="step-3" class="space-y-4 hidden">
-      <div class="rounded-xl bg-emerald-950/60 border border-emerald-700/70 p-4 space-y-2">
-        <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Registration Submitted</p>
-        <h2 class="text-lg font-bold text-white">Reference: <span id="confRegId" class="font-mono text-emerald-300"></span></h2>
-        <p class="text-xs text-emerald-100/90">
-          Status: <strong>PENDING</strong> — Your TeleBirr transaction is queued for admin verification. Once approved, you will receive final confirmation via Telegram.
+      <div class="rounded-xl bg-emerald-950/50 border border-emerald-500/35 p-4 space-y-1.5">
+        <p class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Registration Submitted</p>
+        <h2 class="text-lg font-bold text-white">Ref: <span id="confRegId" class="font-mono text-emerald-300"></span></h2>
+        <p class="text-xs text-emerald-100/85 leading-relaxed">
+          Status: <strong>PENDING</strong> — We are verifying your TeleBirr transaction and will notify you here once confirmed.
         </p>
       </div>
 
-      <div class="bg-slate-800/70 border border-slate-700/70 rounded-xl p-3.5 text-sm space-y-1.5">
-        <p><span class="text-slate-400">Name:</span> <strong id="confName"></strong></p>
-        <p><span class="text-slate-400">Phone:</span> <strong id="confPhone"></strong></p>
-        <p><span class="text-slate-400">Track:</span> <strong id="confTrack"></strong></p>
-        <p><span class="text-slate-400">TRX ID:</span> <strong id="confTrx" class="font-mono"></strong></p>
-        <p class="pt-1 border-t border-slate-700/70 text-xs text-slate-300">
-          Session: Dec 5, 2026 at 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-sm space-y-2">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Name</span>
+          <strong id="confName" class="text-white text-right"></strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Phone</span>
+          <strong id="confPhone" class="text-white text-right"></strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Track</span>
+          <strong id="confTrack" class="text-emerald-300 text-right"></strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">TRX ID</span>
+          <strong id="confTrx" class="font-mono text-white text-right"></strong>
+        </div>
+        <p class="pt-2.5 border-t border-slate-800/90 text-xs text-slate-300">
+          Dec 5, 2026 &bull; 4:00 PM &bull; Olympia, Gift Real Estate Bldg, 10th Floor, Room No. 1010
         </p>
       </div>
 
       <button type="button" id="newRegBtn"
-        class="w-full bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium py-2.5 rounded-xl text-sm transition border border-slate-700">
+        class="w-full bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-medium py-3 rounded-xl text-sm transition border border-slate-700 cursor-pointer">
         Register Another Participant
       </button>
     </section>
@@ -191,11 +217,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         document.getElementById("step-" + n).classList.toggle("hidden", n !== stepNum);
         const pill = document.getElementById("pill-" + n);
         if (n === stepNum) {
-          pill.className = "rounded-xl px-3 py-2 bg-emerald-500/15 border border-emerald-500/50 text-emerald-300";
+          pill.className = "rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 transition";
         } else if (n < stepNum) {
-          pill.className = "rounded-xl px-3 py-2 bg-slate-800 border border-emerald-700/50 text-emerald-200/80";
+          pill.className = "rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-slate-800/90 border border-emerald-700/40 text-emerald-200/80 transition";
         } else {
-          pill.className = "rounded-xl px-3 py-2 bg-slate-800/70 border border-slate-700 text-slate-400";
+          pill.className = "rounded-xl px-2.5 py-2 text-center whitespace-nowrap bg-slate-800/60 border border-slate-800 text-slate-400 transition";
         }
       });
     }
