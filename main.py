@@ -163,10 +163,15 @@ async def register_student(payload: RegistrationPayload):
     }
 
     async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
-    if SHEETS_WEBHOOK_URL:
-        resp = await client.post(SHEETS_WEBHOOK_URL, json=record)
-        print("Sheets POST status:", resp.status_code, "body:", resp.text[:300])
-        
+        if SHEETS_WEBHOOK_URL:
+            try:
+                resp = await client.post(SHEETS_WEBHOOK_URL, json=record)
+                print("Sheets POST status:", resp.status_code, "body:", resp.text[:300])
+            except Exception as exc:
+                print("Sheets POST error:", repr(exc))
+        else:
+            print("Sheets POST skipped: SHEETS_WEBHOOK_URL is not set")
+
         if BOT_TOKEN and ADMIN_CHAT_ID:
             text = (
                 f"New Forex Registration ({reg_id})\n"
@@ -201,7 +206,7 @@ async def telegram_webhook(request: Request):
     host = request.headers.get("host", "")
     app_url = APP_URL or (f"https://{host}" if host else "")
 
-    async with httpx.AsyncClient(timeout=15.0) as client:
+    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
         if "message" in update:
             msg = update["message"]
             chat_id = msg.get("chat", {}).get("id")
