@@ -162,10 +162,11 @@ async def register_student(payload: RegistrationPayload):
         "status": "PENDING",
     }
 
-    async with httpx.AsyncClient(timeout=15.0) as client:
-        if SHEETS_WEBHOOK_URL:
-            await client.post(SHEETS_WEBHOOK_URL, json=record)
-
+    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+    if SHEETS_WEBHOOK_URL:
+        resp = await client.post(SHEETS_WEBHOOK_URL, json=record)
+        print("Sheets POST status:", resp.status_code, "body:", resp.text[:300])
+        
         if BOT_TOKEN and ADMIN_CHAT_ID:
             text = (
                 f"New Forex Registration ({reg_id})\n"
